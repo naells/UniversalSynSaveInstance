@@ -1447,20 +1447,8 @@ local Binary_Encoders = {
 	["SecurityCapabilities"] = function(sbuf, vals, n)
 		local base = sbuf:allocRegion(8 * n)
 		for i = 1, n do
-    	local lo, hi = capabilityHalves(vals[i])
-
-    	local encodedHi, encodedLo = zigzagHalves(hi, lo)
-
-    	assert(type(encodedHi) == "number", "Invalid SecurityCapabilities high bits")
-   	 	assert(type(encodedLo) == "number", "Invalid SecurityCapabilities low bits")
-
-    	pokeU64Planes(
-        		sbuf,
-        		base + (i - 1),
-        		n,
-        		encodedHi,
-        		encodedLo
-    		)
+			local lo, hi = capabilityHalves(vals[i])
+			pokeU64Planes(sbuf, base + (i - 1), n, zigzagHalves(hi, lo))
 		end
 	end,
 	["Content"] = function(sbuf, vals, n)
