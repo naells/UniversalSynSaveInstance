@@ -41,5 +41,5 @@ assert(type(run) == "function", "Unexpected USSI module return value")
 -- XML output is the reliable default while Binary encoder compatibility is unresolved.
 return run({
     ShowStatus = true,
-    Binary = false,
+    Binary = true,
 })
